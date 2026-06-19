@@ -1,0 +1,17 @@
+import {test, expect} from '@playwright/test';
+test("Test case for Alert ok",async({page})=>
+{
+     await page.goto('file:///C:/Users/Sharan Pogaku/Desktop/Selenium Elements/Alert Message.html');
+ page.on("dialog",async(k)=>
+ {
+   
+    console.log(k.type());
+    console.log(k.message());
+    await page.waitForTimeout(300);
+    await k.accept();  //click on ok
+ })
+await page.waitForTimeout(3000);
+const L = page.locator("//button[text()='Click Here']");
+  await L.click();
+
+})
